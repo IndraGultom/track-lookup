@@ -1,8 +1,8 @@
 // Stores the whole app on the phone so it opens with no signal.
 // Change APP_VERSION here and in js/ui.js for every release.
-const APP_VERSION = "1";
+const APP_VERSION = "2";
 const CACHE = `track-inspector-${APP_VERSION}`;
-const FILES = ["./", "index.html", "styles.css", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-512.png",
+const FILES = ["./", "index.html", "styles.css", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-512.png", "fonts/atkinson-hyperlegible-next-latin.woff2", "fonts/atkinson-hyperlegible-next-latin-ext.woff2", "fonts/OFL.txt",
   "js/main.js", "js/ui.js", "js/answer.js", "js/dom.js", "js/engine.js", "js/pack.js", "js/sleepers.js", "js/store.js", "js/location.js", "js/offline.js"];
 
 // All files or nothing: if one fails, the version already on the phone keeps working.
