@@ -12,7 +12,8 @@ export const readLocation = (geolocation = navigator.geolocation) => new Promise
   } catch { fail("unavailable"); }
 });
 
-export function describeLocation(r) {
+export function describeLocation(r, onPhone = /iPhone|iPad|iPod/.test(navigator.userAgent)) {
   if (r.ok) return `Rough location: ${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}, within ${r.accuracy} m`;
-  return r.reason === "denied" ? "No GPS. To allow it, open Settings > Privacy & Security > Location Services." : "No GPS";
+  if (r.reason !== "denied") return "No GPS";
+  return onPhone ? "No GPS. To allow it, open Settings > Privacy & Security > Location Services." : "No location. To add it, allow location for this page in your browser.";
 }
